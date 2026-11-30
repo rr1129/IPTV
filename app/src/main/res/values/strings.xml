@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">IPTV</string>
+    <string name="source_prefix">直播源：</string>
+    <string name="no_source">未选择直播源</string>
+    <string name="search_hint">搜索频道</string>
+    <string name="refresh">刷新</string>
+    <string name="add">添加</string>
+    <string name="settings">设置</string>
+    <string name="empty_title">还没有直播源</string>
+    <string name="empty_desc">支持 M3U / M3U8 / TXT 频道列表\n可手动输入地址，也可用手机扫设备上的二维码导入</string>
+    <string name="btn_add_manual">手动添加</string>
+    <string name="btn_add_scan">扫码添加</string>
+    <string name="title_sources">直播源管理</string>
+    <string name="title_add_source">添加直播源</string>
+    <string name="title_edit_source">编辑直播源</string>
+    <string name="name_hint">名称（可选，默认自动生成）</string>
+    <string name="url_hint">直播源地址，例如 http://example.com/tv.m3u</string>
+    <string name="content_hint">或直接粘贴频道列表内容（M3U / TXT，支持多行）</string>
+    <string name="paste_clipboard">从剪贴板粘贴</string>
+    <string name="scan_qr">手机扫码输入</string>
+    <string name="test_parse">测试解析</string>
+    <string name="save">保存</string>
+    <string name="favorite">收藏</string>
+    <string name="favorited">已收藏</string>
+    <string name="aspect">画面比例</string>
+    <string name="reload">重新加载</string>
+    <string name="switch_source">切换源</string>
+    <string name="group">分组</string>
+    <string name="exit">退出</string>
+    <string name="all">全部</string>
+    <string name="fav_filter">★ 收藏</string>
+</resources>

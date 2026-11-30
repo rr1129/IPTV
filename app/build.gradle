@@ -1,0 +1,61 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.solo.iptv'
+    compileSdk 33
+    buildToolsVersion "33.0.2"
+
+    defaultConfig {
+        applicationId "com.solo.iptv"
+        minSdk 19
+        targetSdk 33
+        versionCode 7
+        versionName "1.0.6"
+        vectorDrawables.useSupportLibrary = true
+        // 方法数超过 64K，老系统（API<21）需要 multidex 支持
+        multiDexEnabled true
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lintOptions {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+
+    packagingOptions {
+        resources {
+            excludes += ['META-INF/DEPENDENCIES', 'META-INF/LICENSE*', 'META-INF/NOTICE*']
+        }
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+
+    // 播放内核：支持 HLS(m3u8) / TS / MP4 / RTSP（按需拆分模块，减小体积）
+    implementation 'com.google.android.exoplayer:exoplayer-core:2.18.7'
+    implementation 'com.google.android.exoplayer:exoplayer-hls:2.18.7'
+    implementation 'com.google.android.exoplayer:exoplayer-ui:2.18.7'
+    implementation 'com.google.android.exoplayer:exoplayer-rtsp:2.18.7'
+
+    // 老系统分包（minSdk 19）
+    implementation 'androidx.multidex:multidex:2.0.1'
+
+    // 仅使用 ZXing 生成二维码（设备显示、手机扫描），不依赖相机
+    implementation 'com.google.zxing:core:3.5.3'
+}

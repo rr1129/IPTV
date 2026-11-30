@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/card"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="请求头 User-Agent（部分直播源会校验，留空使用默认）"
+        android:textColor="@color/text2"
+        android:textSize="12sp" />
+
+    <EditText
+        android:id="@+id/etUa"
+        android:layout_width="match_parent"
+        android:layout_height="42dp"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_input"
+        android:hint="VLC/3.0.18 LibVLC/3.0.18"
+        android:inputType="text"
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp"
+        android:singleLine="true"
+        android:textColor="@color/text"
+        android:textColorHint="@color/text2"
+        android:textSize="13sp" />
+
+    <CheckBox
+        android:id="@+id/cbAutoPlay"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="启动后自动全屏播放上次观看的频道"
+        android:textColor="@color/text"
+        android:textSize="13sp" />
+
+    <CheckBox
+        android:id="@+id/cbBootStart"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="开机自动启动并全屏播放（盒子的自启权限需放行）"
+        android:textColor="@color/text"
+        android:textSize="13sp" />
+
+    <CheckBox
+        android:id="@+id/cbAutoNext"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="播放失败时自动切换下一频道"
+        android:textColor="@color/text"
+        android:textSize="13sp" />
+</LinearLayout>

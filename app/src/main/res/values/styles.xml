@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Theme.SoloIPTV" parent="Theme.AppCompat.NoActionBar">
+        <item name="colorPrimary">@color/accent</item>
+        <item name="colorPrimaryDark">@color/bg</item>
+        <item name="colorAccent">@color/accent</item>
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:textColorPrimary">@color/text</item>
+        <item name="android:textColorSecondary">@color/text2</item>
+        <item name="android:statusBarColor" tools:targetApi="21">@color/bg</item>
+        <item name="android:navigationBarColor" tools:targetApi="21">@color/bg</item>
+        <item name="alertDialogTheme">@style/Theme.SoloIPTV.Dialog</item>
+    </style>
+
+    <style name="Theme.SoloIPTV.Dialog" parent="Theme.AppCompat.Dialog.Alert">
+        <item name="android:windowBackground">@color/card</item>
+        <item name="android:textColorPrimary">@color/text</item>
+        <item name="colorAccent">@color/accent</item>
+    </style>
+
+    <style name="Theme.SoloIPTV.Player" parent="Theme.SoloIPTV">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowBackground">@android:color/black</item>
+    </style>
+
+</resources>

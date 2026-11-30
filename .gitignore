@@ -1,0 +1,18 @@
+*.iml
+.gradle
+/local.properties
+/.idea
+.DS_Store
+/build
+/app/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# 构建产物与本机配置
+/keystore
+/dist
+*.jks
+*.apk
+*.idsig
