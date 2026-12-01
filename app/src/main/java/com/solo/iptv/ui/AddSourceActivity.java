@@ -341,10 +341,15 @@ public class AddSourceActivity extends AppCompatActivity {
         }
         SourceStore store = SourceStore.get(this);
         store.save(source);
-        if (store.active() == null) {
+        if (editing == null) {
+            // 新加的源直接启用，省得再加一步“切换”
+            store.setActive(id);
+        } else if (store.active() == null) {
             store.setActive(id);
         }
-        toast(count > 0 ? "已保存：" + name + "（" + count + " 个频道）" : "已保存：" + name);
+        toast(count > 0
+                ? (editing == null ? "已添加并启用：" : "已保存：") + name + "（" + count + " 个频道）"
+                : (editing == null ? "已添加并启用：" : "已保存：") + name);
         setResult(RESULT_OK);
         finish();
     }

@@ -71,6 +71,17 @@ public class SourceAdapter extends RecyclerView.Adapter<SourceAdapter.VH> {
             holder.tvMeta.setText("尚未解析频道");
         }
 
+        holder.itemView.setOnClickListener(v -> {
+            if (listener != null && !source.getId().equals(activeId)) {
+                listener.onEnable(source);
+            }
+        });
+        holder.itemView.setOnLongClickListener(v -> {
+            if (listener != null) {
+                listener.onEdit(source);
+            }
+            return true;
+        });
         holder.tvEnable.setOnClickListener(v -> {
             if (listener != null) {
                 listener.onEnable(source);

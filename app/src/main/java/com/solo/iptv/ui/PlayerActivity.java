@@ -213,7 +213,8 @@ public class PlayerActivity extends AppCompatActivity implements Player.Listener
             resetHideTimer();
         });
         findViewById(R.id.tvSwitchSource).setOnClickListener(v -> {
-            startActivityForResult(new Intent(this, SourceActivity.class), REQ_SOURCE);
+            setOverlayVisible(false);
+            showSwitchDialog();
         });
         findViewById(R.id.tvExit).setOnClickListener(v -> finish());
 
@@ -625,28 +626,107 @@ public class PlayerActivity extends AppCompatActivity implements Player.Listener
 
     private void reloadAfterSourceSwitch() {
         Source next = SourceStore.get(this).active();
-        if (next == null || next.getId().equals(source.getId())) {
+        reloadAfterSourceSwitch(next);
+    }
+
+    /**
+     * 播放中切换直播源：立刻换频道列表并续播——优先同名频道，找不到就从第一个开始。
+     */
+    private void reloadAfterSourceSwitch(final Source next) {
+        if (next == null) {
+            return;
+        }
+        if (source != null && source.getId().equals(next.getId())) {
+            toast("正在使用：" + next.getName());
             return;
         }
         List<Channel> list = ChannelRepository.load(this, next);
-        if (list.isEmpty()) {
-            toast("新直播源暂无频道，请先在直播源管理里刷新");
+        if (!list.isEmpty()) {
+            applySource(next, list, currentChannelName());
             return;
         }
-        String oldName = (currentIndex >= 0 && currentIndex < channels.size())
-                ? channels.get(currentIndex).getName() : null;
+        if (TextUtils.isEmpty(next.getUrl())) {
+            toast("新直播源暂无频道，请回列表页刷新");
+            return;
+        }
+        toast("正在拉取「" + next.getName() + "」…");
+        final String ua = Prefs.get(this).getUa();
+        new Thread(() -> {
+            List<Channel> fetched = null;
+            try {
+                fetched = ChannelRepository.refresh(PlayerActivity.this, next, ua);
+            } catch (Exception ignored) {
+            }
+            final List<Channel> result = fetched;
+            runOnUiThread(() -> {
+                if (isFinishing() || destroyed) {
+                    return;
+                }
+                if (result == null || result.isEmpty()) {
+                    toast("新直播源暂无频道，请回列表页刷新");
+                    return;
+                }
+                applySource(next, result, null);
+            });
+        }).start();
+    }
+
+    private void applySource(Source next, List<Channel> list, String preferredName) {
         source = next;
         channels = list;
         int index = 0;
-        if (oldName != null) {
+        if (preferredName != null) {
             for (int i = 0; i < list.size(); i++) {
-                if (oldName.equals(list.get(i).getName())) {
+                if (preferredName.equals(list.get(i).getName())) {
                     index = i;
                     break;
                 }
             }
         }
+        if (index == 0) {
+            // 没有同名频道时，用这个源上次看过的频道，实在没有才第一个
+            String[] last = Prefs.get(this).getLast(next.getId());
+            for (int i = 0; last != null && i < list.size(); i++) {
+                if (last[1].equals(list.get(i).getUrl())) {
+                    index = i;
+                    break;
+                }
+            }
+        }
+        toast("已切换直播源：" + next.getName());
         playIndex(index);
+    }
+
+    private String currentChannelName() {
+        return (currentIndex >= 0 && currentIndex < channels.size())
+                ? channels.get(currentIndex).getName() : null;
+    }
+
+    private void showSwitchDialog() {
+        SourceStore store = SourceStore.get(this);
+        if (store.list().isEmpty()) {
+            toast("还没有其它直播源，请先回列表页添加");
+            return;
+        }
+        SourceSwitchDialog.show(this, new SourceSwitchDialog.Listener() {
+            @Override
+            public void onPick(Source picked) {
+                SourceStore.get(PlayerActivity.this).setActive(picked.getId());
+                reloadAfterSourceSwitch(picked);
+            }
+
+            @Override
+            public void onAdd() {
+                startActivityForResult(new Intent(PlayerActivity.this, AddSourceActivity.class),
+                        REQ_SOURCE);
+            }
+
+            @Override
+            public void onManage() {
+                startActivityForResult(new Intent(PlayerActivity.this, SourceActivity.class),
+                        REQ_SOURCE);
+            }
+        });
     }
 
     // ---------------------------------------------------------------- 生命周期

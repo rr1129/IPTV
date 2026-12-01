@@ -27,6 +27,7 @@ public class SourceActivity extends AppCompatActivity implements SourceAdapter.L
     private static final int REQ_ADD = 3001;
 
     private SourceAdapter adapter;
+    private TextView tvTitle;
     private TextView tvEmpty;
     private List<Source> data = new ArrayList<>();
 
@@ -35,6 +36,7 @@ public class SourceActivity extends AppCompatActivity implements SourceAdapter.L
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_source);
 
+        tvTitle = findViewById(R.id.tvTitle);
         tvEmpty = findViewById(R.id.tvEmpty);
         RecyclerView rvSources = findViewById(R.id.rvSources);
         adapter = new SourceAdapter(this);
@@ -50,6 +52,7 @@ public class SourceActivity extends AppCompatActivity implements SourceAdapter.L
         data = store.list();
         Source active = store.active();
         adapter.setData(data, active == null ? "" : active.getId());
+        tvTitle.setText("直播源管理 · " + data.size() + " 个");
         tvEmpty.setVisibility(data.isEmpty() ? View.VISIBLE : View.GONE);
     }
 

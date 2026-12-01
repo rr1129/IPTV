@@ -109,7 +109,11 @@ public class MainActivity extends AppCompatActivity implements ChannelAdapter.Li
         rvChannels.setLayoutManager(new GridLayoutManager(this, calcSpan()));
         rvChannels.setAdapter(adapter);
 
-        tvSource.setOnClickListener(v -> openSources());
+        tvSource.setOnClickListener(v -> showSwitchDialog());
+        tvSource.setOnLongClickListener(v -> {
+            openSources();
+            return true;
+        });
         findViewById(R.id.tvSettings).setOnClickListener(v -> showSettings());
         findViewById(R.id.tvRefresh).setOnClickListener(v -> startRefresh());
         findViewById(R.id.tvAdd).setOnClickListener(v -> openAdd(false));
@@ -182,14 +186,26 @@ public class MainActivity extends AppCompatActivity implements ChannelAdapter.Li
 
     private void reload(boolean forceNetwork) {
         Source s = SourceStore.get(this).active();
+        String previousId = source == null ? "" : source.getId();
+        String nextId = s == null ? "" : s.getId();
+        boolean switched = !previousId.equals(nextId);
         source = s;
+        if (switched) {
+            // 换源后旧的分组/收藏/搜索条件已无意义，全部复位
+            groupFilter = null;
+            favOnly = false;
+            chipFocusIndex = -1;
+            if (!TextUtils.isEmpty(etSearch.getText().toString())) {
+                etSearch.setText("");
+            }
+        }
         if (s == null) {
             all = new ArrayList<>();
             applyFilter();
             tvSource.setText(R.string.no_source);
             return;
         }
-        tvSource.setText(getString(R.string.source_prefix) + s.getName());
+        tvSource.setText(getString(R.string.source_prefix) + s.getName() + " ▾");
         all = ChannelRepository.load(this, s);
         applyFilter();
 
@@ -522,6 +538,62 @@ public class MainActivity extends AppCompatActivity implements ChannelAdapter.Li
     private void openSources() {
         internalNav = true;
         startActivityForResult(new Intent(this, SourceActivity.class), REQ_SOURCE);
+    }
+
+    /**
+     * 顶部直播源名称：点一下直接弹出切换列表，不用先进管理页。
+     */
+    private void showSwitchDialog() {
+        if (SourceStore.get(this).list().isEmpty()) {
+            chooseAdd();
+            return;
+        }
+        internalNav = true;
+        SourceSwitchDialog.show(this, new SourceSwitchDialog.Listener() {
+            @Override
+            public void onPick(Source picked) {
+                internalNav = false;
+                switchSource(picked);
+            }
+
+            @Override
+            public void onAdd() {
+                internalNav = false;
+                chooseAdd();
+            }
+
+            @Override
+            public void onManage() {
+                internalNav = true;
+                openSources();
+            }
+        });
+    }
+
+    private void switchSource(Source picked) {
+        if (picked == null) {
+            return;
+        }
+        Source current = source;
+        if (current != null && current.getId().equals(picked.getId())) {
+            toast("正在使用：" + picked.getName());
+            return;
+        }
+        SourceStore.get(this).setActive(picked.getId());
+        autoOpened = false;
+        autoplayPending = false;
+        reload(false);
+        toast("已切换到：" + picked.getName()
+                + (all.isEmpty() ? "（暂无频道，可点“刷新”重新拉取）" : "（" + all.size() + " 个频道）"));
+    }
+
+    /** 添加直播源前先选入口：手动输入 or 手机扫码。 */
+    private void chooseAdd() {
+        String[] items = {"手动输入地址 / 粘贴列表", "手机扫设备二维码传入"};
+        new AlertDialog.Builder(this)
+                .setTitle("添加直播源")
+                .setItems(items, (dialog, which) -> openAdd(which == 1))
+                .show();
     }
 
     private void openAdd(boolean scan) {

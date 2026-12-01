@@ -15,6 +15,7 @@
         android:paddingEnd="12dp">
 
         <TextView
+            android:id="@+id/tvTitle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
@@ -45,7 +46,7 @@
         android:paddingTop="10dp"
         android:paddingEnd="14dp"
         android:paddingBottom="4dp"
-        android:text="点击“启用”即可切换直播源；支持 M3U / M3U8 / TXT，可扫码或粘贴导入。"
+        android:text="可添加多个直播源，互不覆盖。整行选中按 OK 键即切换，也可点“启用”；长按整行可编辑。首页顶部点源名称同样能快速切换。"
         android:textColor="@color/text2"
         android:textSize="12sp" />
 
