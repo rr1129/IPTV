@@ -554,6 +554,8 @@ public class MainActivity extends AppCompatActivity implements ChannelAdapter.Li
         cbAutoNext.setChecked(prefs.isAutoNext());
         cbBootStart.setChecked(prefs.isBootAutostart());
 
+        view.findViewById(R.id.tvDonate).setOnClickListener(v -> showDonate());
+
         new AlertDialog.Builder(this)
                 .setTitle("设置")
                 .setView(view)
@@ -566,6 +568,16 @@ public class MainActivity extends AppCompatActivity implements ChannelAdapter.Li
                 })
                 .setNegativeButton("取消", null)
                 .show();
+    }
+
+    private void showDonate() {
+        View view = LayoutInflater.from(this).inflate(R.layout.dialog_donate, null, false);
+        androidx.appcompat.app.AlertDialog dialog = new androidx.appcompat.app.AlertDialog
+                .Builder(this)
+                .setView(view)
+                .create();
+        view.findViewById(R.id.btnDonateClose).setOnClickListener(v -> dialog.dismiss());
+        dialog.show();
     }
 
     // ---------------------------------------------------------------- 小工具

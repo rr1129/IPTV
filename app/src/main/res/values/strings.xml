@@ -30,4 +30,9 @@
     <string name="exit">退出</string>
     <string name="all">全部</string>
     <string name="fav_filter">★ 收藏</string>
+    <string name="close">关闭</string>
+    <string name="donate_entry">为爱发电 · 请作者喝杯咖啡</string>
+    <string name="donate_title">为爱发电</string>
+    <string name="donate_desc">如果这个应用帮你省了事，\n可以请作者喝杯咖啡 ☕</string>
+    <string name="donate_foot">微信扫码支付 · 金额随意，感谢支持</string>
 </resources>

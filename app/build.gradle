@@ -11,8 +11,8 @@ android {
         applicationId "com.solo.iptv"
         minSdk 19
         targetSdk 33
-        versionCode 7
-        versionName "1.0.6"
+        versionCode 8
+        versionName "1.0.7"
         vectorDrawables.useSupportLibrary = true
         // 方法数超过 64K，老系统（API<21）需要 multidex 支持
         multiDexEnabled true
